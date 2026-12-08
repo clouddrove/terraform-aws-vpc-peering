@@ -1,0 +1,51 @@
+---
+name: Terraform Difference Checks
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+  issues: write
+
+on:
+  pull_request:
+    paths:
+      - '**/*.tf'
+      - '*.tf'
+jobs:
+  tf-checks-cross-account-multi-region-example:
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
+    with:
+      terraform_directory: './examples/cross-account-multi-region/'
+      provider: 'aws'
+      target_branch: 'master'
+      aws_region: 'ca-central-1'
+    secrets: inherit
+  tf-checks-cross-account-example:
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
+    with:
+      terraform_directory: './examples/cross-account/'
+      provider: 'aws'
+      target_branch: 'master'
+      aws_region: 'ca-central-1'
+    secrets: inherit
+  tf-checks-default-example:
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
+    with:
+      terraform_directory: './examples/default/'
+      provider: 'aws'
+      target_branch: 'master'
+      aws_region: 'ca-central-1'
+    secrets: inherit
+  tf-checks-multi-region-example:
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
+    with:
+      terraform_directory: './examples/multi-region/'
+      provider: 'aws'
+      target_branch: 'master'
+      aws_region: 'ca-central-1'
+    secrets: inherit
