@@ -14,7 +14,7 @@
 | enable\_peering | Set to false to prevent the module from creating or accessing any resources. | `bool` | `true` | no |
 | environment | Environment (e.g. `prod`, `dev`, `staging`). | `string` | `""` | no |
 | extra\_tags | Additional tags to apply to all resources (e.g. `{ BusinessUnit = "XYZ" }`). | `map(string)` | `{}` | no |
-| label\_order | label order, e.g. `name`,`application`. | `list(any)` | <pre>[<br/>  "name",<br/>  "environment"<br/>]</pre> | no |
+| label\_order | label order, e.g. `name`,`application`. | `list(any)` | <pre>[<br>  "name",<br>  "environment"<br>]</pre> | no |
 | managedby | ManagedBy, eg 'CloudDrove'. | `string` | `"hello@clouddrove.com"` | no |
 | name | Name (e.g. `app` or `cluster`). | `string` | `""` | no |
 | peer\_owner\_id | The AWS account ID of the acceptor VPC owner. Leave empty for same-account peering (defaults to current account ID). | `string` | `""` | no |
@@ -36,3 +36,4 @@
 | requestor\_route\_table\_ids | Requestor route table IDs that received routes to the acceptor VPC. |
 | requestor\_vpc\_cidr\_blocks | All CIDR blocks associated with the requestor VPC. |
 | tags | A mapping of tags to assign to the resource. |
+
