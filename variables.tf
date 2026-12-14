@@ -124,3 +124,9 @@ variable "create_acceptor_routes" {
   default     = true
   description = "Whether to create routes to the requestor VPC in the acceptor route tables."
 }
+
+variable "enable_peering_options" {
+  description = "Whether to manage DNS resolution options for VPC peering."
+  type        = bool
+  default     = true
+}

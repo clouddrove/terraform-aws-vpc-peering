@@ -132,7 +132,7 @@ resource "aws_vpc_peering_connection_accepter" "peer" {
 ## only be set once the connection is active, so this waits for the accepter.
 ##-----------------------------------------------------------------------------
 resource "aws_vpc_peering_connection_options" "requester" {
-  count                     = var.enable_peering && var.auto_accept == false ? 1 : 0
+  count                     = var.enable_peering && !var.auto_accept && var.enable_peering_options ? 1 : 0
   vpc_peering_connection_id = aws_vpc_peering_connection_accepter.peer[0].id
 
   requester {
@@ -145,7 +145,7 @@ resource "aws_vpc_peering_connection_options" "requester" {
 ## Used when: auto_accept = false (cross-region or cross-account).
 ##-----------------------------------------------------------------------------
 resource "aws_vpc_peering_connection_options" "accepter" {
-  count                     = var.enable_peering && var.auto_accept == false ? 1 : 0
+  count                     = var.enable_peering && !var.auto_accept && var.enable_peering_options ? 1 : 0
   provider                  = aws.peer
   vpc_peering_connection_id = aws_vpc_peering_connection_accepter.peer[0].id
 
