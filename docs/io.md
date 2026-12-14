@@ -12,6 +12,7 @@
 | create\_acceptor\_routes | Whether to create routes to the requestor VPC in the acceptor route tables. | `bool` | `true` | no |
 | create\_requestor\_routes | Whether to create routes to the acceptor VPC in the requestor route tables. | `bool` | `true` | no |
 | enable\_peering | Set to false to prevent the module from creating or accessing any resources. | `bool` | `true` | no |
+| enable\_peering\_options | Whether to manage DNS resolution options for VPC peering. | `bool` | `true` | no |
 | environment | Environment (e.g. `prod`, `dev`, `staging`). | `string` | `""` | no |
 | extra\_tags | Additional tags to apply to all resources (e.g. `{ BusinessUnit = "XYZ" }`). | `map(string)` | `{}` | no |
 | label\_order | label order, e.g. `name`,`application`. | `list(any)` | <pre>[<br>  "name",<br>  "environment"<br>]</pre> | no |
